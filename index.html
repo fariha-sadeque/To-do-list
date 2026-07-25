@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Diary To-Do</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- CALENDAR POPUP -->
+    <div class="calendar-overlay" id="calendarOverlay">
+        <div class="calendar-popup">
+            <h2>Select a Date</h2>
+            <p style="text-align: center; color: #8A9A7A; margin-bottom: 15px; font-size: 14px;">
+                Click on any date to select it
+            </p>
+            <div class="calendar-header">
+                <button id="prevMonth">‹</button>
+                <span id="calendarMonth">July 2026</span>
+                <button id="nextMonth">›</button>
+            </div>
+            <div class="calendar-grid" id="calendarGrid">
+                <!-- Calendar days will be generated here -->
+            </div>
+            <div class="selected-date-display" id="selectedDateDisplay">
+                Selected: <strong id="selectedDateText">None</strong>
+            </div>
+            <div class="calendar-actions">
+                <button id="cancelCalendar">Cancel</button>
+                <button id="selectDate" class="select-btn">Select This Date</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TO-DO LIST - NOTEBOOK STYLE -->
+    <div class="todo-container" id="todoContainer" style="display: none;">
+        <div class="notebook">
+            <!-- Spiral binding at top -->
+            <div class="spiral-binding">
+                <div class="spiral-hole"></div>
+                <div class="spiral-hole"></div>
+                <div class="spiral-hole"></div>
+                <div class="spiral-hole"></div>
+                <div class="spiral-hole"></div>
+                <div class="spiral-hole"></div>
+                <div class="spiral-hole"></div>
+                <div class="spiral-hole"></div>
+                <div class="spiral-hole"></div>
+                <div class="spiral-hole"></div>
+                <div class="spiral-hole"></div>
+                <div class="spiral-hole"></div>
+                <div class="spiral-hole"></div>
+                <div class="spiral-hole"></div>
+                <div class="spiral-hole"></div>
+                <div class="spiral-hole"></div>
+            </div>
+
+            <div class="notebook-page">
+                <!-- Date at corner -->
+                <div class="date-corner" id="displayDate">July 26, 2026</div>
+                
+                <!-- Close button -->
+                <button class="close-btn" id="closeTodo">✕</button>
+
+                <!-- Task Input -->
+                <div class="task-input-area">
+                    <input type="text" id="taskInput" placeholder="What do you need to do?">
+                    <button id="addBtn">Add</button>
+                </div>
+
+                <!-- Task List -->
+                <div class="task-list" id="taskList">
+                    <div class="empty-state">No tasks for this day</div>
+                </div>
+
+                <!-- CELEBRATION MESSAGE -->
+                <div class="celebration-message" id="celebrationMessage" style="display: none;">
+                    <div class="celebration-content">
+                        <span class="celebration-check">✓</span>
+                        <span class="celebration-text">All Tasks Completed!</span>
+                    </div>
+                </div>
+
+                <!-- Subtask Input -->
+                <div class="subtask-area" id="subtaskArea" style="display: none;">
+                    <input type="text" id="subtaskInput" placeholder="Add sub-task...">
+                    <button id="addSubtaskBtn">Add</button>
+                    <button id="cancelSubtaskBtn">Cancel</button>
+                </div>
+
+                <!-- Footer Stats -->
+                <div class="todo-footer">
+                    <span id="taskStats">0 tasks</span>
+                    <span id="completionStats">0% done</span>
+                    <button id="exportBtn" class="export-btn">Export</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
